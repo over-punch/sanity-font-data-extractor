@@ -2,6 +2,7 @@
   "name": "@overpunch/sanity-font-data-extractor",
   "version": "2.1.1",
   "description": "Font analysis utility for Sanity Studio — inspect OpenType metadata, variable font axes, and compare multiple fonts side by side",
+  "type": "module",
   "main": "dist/index.js",
   "module": "dist/index.js",
   "exports": {
@@ -40,12 +41,14 @@
     "url": "https://github.com/over-punch/sanity-font-data-extractor/issues"
   },
   "homepage": "https://github.com/over-punch/sanity-font-data-extractor#readme",
+  "engines": {
+    "node": ">=22.12"
+  },
   "peerDependencies": {
-    "@sanity/icons": ">=2 <6",
-    "@sanity/ui": ">=2 <5",
     "fontkit": "^2.0.0",
-    "react": "^18.0.0 || ^19.0.0",
-    "sanity": ">=3 <7"
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0"
   },
   "peerDependenciesMeta": {
     "fontkit": {
@@ -54,11 +57,11 @@
   },
   "dependencies": {
     "@devtools-ds/object-inspector": "^1.2.1",
-    "@overpunch/sanity-ui-compat": "^0.1.2"
+    "@overpunch/sanity-ui-compat": "^0.1.5",
+    "@sanity/icons": "^5.2.1",
+    "@sanity/ui": "^4.0.5"
   },
   "devDependencies": {
-    "@sanity/icons": "^5.2.1",
-    "@sanity/ui": "^4.0.5",
     "esbuild": "^0.25.0"
   },
   "publishConfig": {
