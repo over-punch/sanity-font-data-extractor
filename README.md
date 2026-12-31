@@ -3,10 +3,10 @@
 Inspect OpenType metadata, variable-font axes, and font metrics directly inside Sanity Studio — drag in one or more `.otf` / `.ttf` / `.woff` / `.woff2` files and read their internals without leaving the CMS.
 
 [![npm](https://img.shields.io/npm/v/@overpunch/sanity-font-data-extractor.svg)](https://www.npmjs.com/package/@overpunch/sanity-font-data-extractor)
-[![Sanity Studio v3–v6](https://img.shields.io/badge/Sanity%20Studio-v3%20%C2%B7%20v4%20%C2%B7%20v5%20%C2%B7%20v6-f03e2f)](#compatibility)
+[![Sanity Studio v6–v7](https://img.shields.io/badge/Sanity%20Studio-v6%20%C2%B7%20v7-f03e2f)](#compatibility)
 [![license](https://img.shields.io/npm/l/@overpunch/sanity-font-data-extractor.svg)](https://www.npmjs.com/package/@overpunch/sanity-font-data-extractor)
 
-A client-side React component for Sanity Studio (v3 through v6). Upload font files and the component parses them in the browser with [`fontkit`](https://github.com/foliojs/fontkit), then surfaces the family/style/version, glyph count, metrics (units-per-em, ascent, descent, line gap), and the full parsed font object — including variable-font `fvar` axes and the `name` table — in an expandable inspector. Upload two or more fonts to compare their metrics side by side.
+A client-side React component for Sanity Studio (v6.27 or later, including v7). Upload font files and the component parses them in the browser with [`fontkit`](https://github.com/foliojs/fontkit), then surfaces the family/style/version, glyph count, metrics (units-per-em, ascent, descent, line gap), and the full parsed font object — including variable-font `fvar` axes and the `name` table — in an expandable inspector. Upload two or more fonts to compare their metrics side by side.
 
 > **Privacy:** font bytes never leave the browser. Files are read with `FileReader` and parsed client-side via `fontkit`; nothing is uploaded to Sanity or any server.
 
@@ -20,25 +20,24 @@ A client-side React component for Sanity Studio (v3 through v6). Upload font fil
 npm install @overpunch/sanity-font-data-extractor
 ```
 
-Install the peer dependencies if your Studio does not already provide them:
+Your Studio already provides `sanity`, `react` and `react-dom`. Install `fontkit`, which parses the fonts:
 
 ```bash
-npm install sanity @sanity/ui @sanity/icons react fontkit
+npm install fontkit@^2
 ```
 
 | Peer dependency | Supported range | Notes |
 |---|---|---|
-| `sanity` | `>=3 <7` | Studio v3, v4, v5 and v6 |
-| `@sanity/ui` | `>=2 <5` | **Not a typo** — Studio v6 ships `@sanity/ui` **v4**, not v5 |
-| `@sanity/icons` | `>=2 <6` | |
-| `react` | `^18 \|\| ^19` | |
+| `sanity` | `^6.27.0 \|\| ^7.0.0` | Studio v6.27 or later, and v7 |
+| `react` | `^19.2.2` | |
+| `react-dom` | `^19.2.2` | |
 | `fontkit` | `^2` | **optional** peer (`peerDependenciesMeta`) — required at runtime to parse fonts |
 
-`@devtools-ds/object-inspector` (the metadata tree view) and `@overpunch/sanity-ui-compat` (see [Compatibility](#compatibility)) ship as direct dependencies, so you do not install them yourself.
+`@devtools-ds/object-inspector` (the metadata tree view), `@overpunch/sanity-ui-compat` (see [Compatibility](#compatibility)), `@sanity/ui` and `@sanity/icons` ship as direct dependencies, so you do not install them yourself.
 
 ## Compatibility
 
-This one build runs on four consecutive Studio majors. The peer ranges above look wrong at a glance, so here is why they are not.
+This one build runs on Studio v6 and v7, which both ship `@sanity/ui` v4 and `@sanity/icons` v5.
 
 `@sanity/ui` v4 moved `Tooltip`, `Menu`, `MenuButton`, `MenuItem`, `Code`, `Popover`, `Autocomplete`, `Toast` and `useToast` out of the package root into subpath entries, and `@sanity/icons` v5 removed every named `*Icon` export.
 
@@ -52,9 +51,9 @@ import { Stack, Card, Grid, Heading, Text, Button, Badge, Flex, Box, usePrefersD
 import { TrashIcon, UploadIcon, CopyIcon, CheckmarkIcon, CloseIcon } from '@overpunch/sanity-ui-compat/icons'
 ```
 
-Note the `@sanity/ui` peer of `>=2 <5`: **Studio v6 ships `@sanity/ui` v4**, not v5, so excluding v5 is correct rather than a stale upper bound.
+`@sanity/ui` (`^4.0.5`) and `@sanity/icons` (`^5.2.1`) are regular dependencies on the majors Studio v6 and v7 ship, so they share the Studio's own copies.
 
-> **Verification status.** v3–v6 support rests on the declared peer ranges and a green build. It has been exercised in three in-house Studios; it has **not** been broadly validated in a running Sanity 6 Studio. Treat v6 as supported but lightly travelled, and please open an issue if something looks off.
+> **Verification status.** Checked in running Studios on `sanity` 6.27.0 and 7.1.0: upload (click and drag & drop), the summary cards, the metadata inspector and Compare view work the same in both. Please open an issue if something looks off.
 
 ## Usage
 
@@ -63,7 +62,7 @@ The package's default export is the `GetFontData` component. Mount it anywhere i
 ```jsx
 import GetFontData from '@overpunch/sanity-font-data-extractor'
 import { useClient } from 'sanity'
-import { SearchIcon } from '@sanity/icons'
+import { SearchIcon } from '@sanity/icons/Search'
 
 export function FontInspector() {
 	const client = useClient({ apiVersion: '2024-01-01' })
@@ -107,7 +106,8 @@ S.view
 
 ## Requirements
 
-- A Sanity Studio v3, v4, v5, or v6 project (see [Compatibility](#compatibility)).
+- A Sanity Studio v6.27 or later project, including v7 (see [Compatibility](#compatibility)).
+- Node.js 22.12 or later.
 - A browser environment (the component is client-side React; it is not a CLI or server utility).
 
 ## Regenerating the diagram
